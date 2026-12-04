@@ -19,8 +19,13 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, instance_relative_config=True)
-os.makedirs(app.instance_path, exist_ok=True)
+# Folder file statis ada di public/static (cara yang dipakai Vercel). URL tetap /static/...
+app = Flask(__name__, instance_relative_config=True,
+            static_folder="public/static", static_url_path="/static")
+try:
+    os.makedirs(app.instance_path, exist_ok=True)
+except OSError:   # hosting seperti Vercel: sistem file hanya-baca, folder ini tidak dipakai di versi online
+    pass
 
 # DATABASE_URL diisi = pakai Postgres (versi online, misalnya Neon). Kosong = pakai SQLite (di laptop).
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
@@ -50,7 +55,7 @@ def _secret_key():
 app.config.update(
     SECRET_KEY=_secret_key(),
     DATABASE=os.path.join(app.instance_path, "trackwise.db"),
-    UPLOAD_DIR=os.path.join(BASE_DIR, "static", "uploads"),
+    UPLOAD_DIR=os.path.join(BASE_DIR, "public", "static", "uploads"),
     MAX_CONTENT_LENGTH=2 * 1024 * 1024,          # maksimal upload 2 MB
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
