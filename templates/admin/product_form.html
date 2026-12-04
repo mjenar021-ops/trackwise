@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set active = 'admin' %}
+{% block title %}{{ 'Edit' if p else 'Tambah' }} produk – TrackWise{% endblock %}
+{% block content %}
+<section class="sec"><div class="wrap">
+  <div class="crumb dark"><a href="/admin">Admin</a> / {{ 'Edit produk' if p else 'Produk baru' }}</div>
+  <div class="authcard wide">
+    <h1>{{ 'Edit produk' if p else 'Tambah produk' }}</h1>
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="{{ csrf() }}">
+      <label for="name">Nama produk</label>
+      <input id="name" name="name" value="{{ request.form.get('name', p.name if p else '') }}" required>
+      <label for="category">Kategori</label>
+      {% set cv = request.form.get('category', p.category if p else 'device') %}
+      <select id="category" name="category"><option value="device"{% if cv == 'device' %} selected{% endif %}>GPS Device</option><option value="sensor"{% if cv == 'sensor' %} selected{% endif %}>Sensor</option></select>
+      <div class="two">
+        <div><label for="price">Harga 1 unit (Rp)</label><input id="price" name="price" inputmode="numeric" placeholder="1400000" value="{{ request.form.get('price', p.price if p else '') }}" required></div>
+        <div><label for="price_bulk">Harga &gt; 5 unit (opsional, khusus device)</label><input id="price_bulk" name="price_bulk" inputmode="numeric" placeholder="1200000" value="{{ request.form.get('price_bulk', (p.price_bulk or '') if p else '') }}"></div>
+      </div>
+      <label for="description">Deskripsi</label>
+      <textarea id="description" name="description" rows="4">{{ request.form.get('description', p.description if p else '') }}</textarea>
+      <label for="badge">Label (device: "Promo"; sensor: catatan di halaman Price)</label>
+      <input id="badge" name="badge" value="{{ request.form.get('badge', p.badge if p else '') }}">
+      <label for="image">Gambar (PNG/JPG/WEBP, maks 2 MB){% if p and p.image %} - kosongkan jika tidak ingin mengganti{% endif %}</label>
+      <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+      <label class="check"><input type="checkbox" name="active" value="1"{% if (p.active if p else True) %} checked{% endif %}> Tampilkan di toko dan halaman Price</label>
+      <div class="actions"><button class="btn" type="submit">Simpan</button><a class="btn ghostd" href="/admin">Batal</a></div>
+    </form>
+  </div>
+</div></section>
+{% endblock %}

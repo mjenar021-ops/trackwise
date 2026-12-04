@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Oops – TrackWise{% endblock %}
+{% block content %}
+<section class="sec"><div class="wrap"><div class="authcard center">
+  <h1>{{ e.code }}</h1>
+  <p class="muted">{% if e.code == 404 %}Halaman tidak ditemukan.{% elif e.code == 403 %}Anda tidak punya akses ke halaman ini.{% else %}{{ e.description }}{% endif %}</p>
+  <a class="btn" href="/">Kembali ke Home</a>
+</div></div></section>
+{% endblock %}

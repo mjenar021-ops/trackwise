@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active = 'login' %}
+{% block title %}Daftar – TrackWise{% endblock %}
+{% block content %}
+<section class="sec"><div class="wrap">
+  <div class="authcard">
+    <small class="ey">Akun baru</small>
+    <h1>Daftar</h1>
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf() }}">
+      <label for="name">Nama</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password (minimal 8 karakter)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="password2">Ulangi password</label>
+      <input id="password2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn block" type="submit">Buat akun</button>
+    </form>
+    <p class="muted">Sudah punya akun? <a href="/login">Login</a></p>
+  </div>
+</div></section>
+{% endblock %}

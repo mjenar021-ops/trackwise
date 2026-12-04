@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pimg %}
+{% set active = 'shop' %}
+{% block title %}Shop – TrackWise{% endblock %}
+{% block content %}
+<section class="shero"><div class="wrap">
+  <div class="crumb"><a href="/">Home</a> / Shop</div>
+  <small class="ey d">TrackWise Shop</small>
+  <h1>GPS devices &amp; sensors</h1>
+  <p>Pilih perangkat dan sensor untuk armada Anda. Harga per unit, bisa tanya atau pesan lewat WhatsApp.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <form class="toolbar" method="get" action="/shop">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cari produk..." aria-label="Cari produk">
+    <select name="cat" aria-label="Kategori">
+      <option value="">Semua kategori</option>
+      <option value="device"{% if cat == 'device' %} selected{% endif %}>GPS Device</option>
+      <option value="sensor"{% if cat == 'sensor' %} selected{% endif %}>Sensor</option>
+    </select>
+    <select name="sort" aria-label="Urutkan">
+      <option value="new"{% if sort == 'new' %} selected{% endif %}>Terbaru</option>
+      <option value="low"{% if sort == 'low' %} selected{% endif %}>Harga terendah</option>
+      <option value="high"{% if sort == 'high' %} selected{% endif %}>Harga tertinggi</option>
+      <option value="name"{% if sort == 'name' %} selected{% endif %}>Nama A-Z</option>
+    </select>
+    <button class="btn" type="submit">Cari</button>
+  </form>
+  <p class="count">{{ products|length }} produk ditemukan</p>
+  {% if products %}
+  <div class="pgrid">
+    {% for p in products %}
+    <a class="pcard" href="/product/{{ p.id }}">
+      <div class="pimg">{{ pimg(p) }}</div>
+      <div class="pbody">
+        <span class="tag{% if p.category == 'device' %} g{% endif %}">{{ 'GPS Device' if p.category == 'device' else 'Sensor' }}</span>
+        <h3>{{ p.name }}</h3>
+        <div class="pprice">{{ p.price|rp }}</div>
+        {% if p.price_bulk %}<small>{{ p.price_bulk|rp }} untuk pembelian &gt; 5 unit</small>{% else %}<small>Harga tetap per unit</small>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">Produk tidak ditemukan. Coba kata kunci lain.</p>{% endif %}
+</div></section>
+{% endblock %}

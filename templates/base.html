@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}TrackWise – GPS Tracking Systems{% endblock %}</title>
+<meta name="description" content="{% block desc %}TrackWise GPS tracking, sensors and fleet solutions.{% endblock %}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+{% include '_sprite.html' %}
+<header><div class="wrap">
+  <a class="brand" href="/"><i>T</i><span>TrackWise<small>GPS Tracking System</small></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    {% set items = [('home','/','Home'),('services','/services','Services'),('fleet','/fleet-platform','Fleet Platform'),('price','/price','Price'),('shop','/shop','Shop'),('about','/about','About Us'),('contact','/contact','Contact')] %}
+    {% for key, href, label in items %}<li><a href="{{ href }}"{% if active == key %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+    {% if g.user %}
+      {% if g.user.is_admin %}<li><a href="/admin"{% if active == 'admin' %} aria-current="page"{% endif %}>Admin</a></li>{% endif %}
+      <li><form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button class="navlink" type="submit">Logout ({{ g.user.name.split(' ')[0] }})</button></form></li>
+    {% else %}
+      <li><a class="navcta" href="/login"{% if active == 'login' %} aria-current="page"{% endif %}>Login</a></li>
+    {% endif %}
+  </ul></nav>
+</div></header>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="wrap flashes">{% for c, m in msgs %}<div class="flash {{ c }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer id="contact"><div class="wrap"><div class="cols">
+  <div><a class="brand" href="/"><i>T</i><span>TrackWise<small>GPS Tracking System</small></span></a><p style="margin-top:14px">Create a better future!</p></div>
+  <div><h3>Quick links</h3><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/fleet-platform">Fleet Platform</a></li><li><a href="/shop">Shop</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact</a></li></ul></div>
+  <div><h3>Have a question?</h3><p>Tadeus Coworking, Yogyakarta, Indonesia</p><p><a href="mailto:TrackWise@gmail.com">TrackWise@gmail.com</a></p><p><a href="https://wa.me/{{ wa }}">081225664725</a> - Phone/WA</p></div>
+</div><div class="copy">&copy; 2026 TrackWise. All rights reserved.</div></div></footer>
+<script>(function(){var m=document.querySelector('.menu'),n=document.getElementById('nav');if(m)m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)}})();</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

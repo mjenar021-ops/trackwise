@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active = 'admin' %}
+{% block title %}Admin – TrackWise{% endblock %}
+{% block content %}
+<section class="shero"><div class="wrap"><small class="ey d">Panel admin</small><h1>Dashboard</h1><p>Kelola produk, harga, dan lihat data pengguna.</p></div></section>
+<section class="sec"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>{{ stats.products }}</b><span>Total produk</span></div>
+    <div class="stat"><b>{{ stats.active }}</b><span>Produk aktif</span></div>
+    <div class="stat"><b>{{ stats.devices }}</b><span>GPS device</span></div>
+    <div class="stat"><b>{{ stats.users }}</b><span>Pengguna terdaftar</span></div>
+  </div>
+  <div class="rowhead"><h2>Produk &amp; harga</h2><a class="btn" href="/admin/products/new">+ Tambah produk</a></div>
+  <div class="tablewrap"><table class="dt">
+    <thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Harga &gt; 5 unit</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr>
+        <td><strong>{{ p.name }}</strong></td>
+        <td>{{ 'GPS Device' if p.category == 'device' else 'Sensor' }}</td>
+        <td>{{ p.price|rp }}</td>
+        <td>{% if p.price_bulk %}{{ p.price_bulk|rp }}{% else %}-{% endif %}</td>
+        <td><span class="pill2 {{ 'on' if p.active else 'off' }}">{{ 'Aktif' if p.active else 'Disembunyikan' }}</span></td>
+        <td class="acts">
+          <a href="/admin/products/{{ p.id }}/edit">Edit</a>
+          <form method="post" action="/admin/products/{{ p.id }}/toggle"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button type="submit">{{ 'Sembunyikan' if p.active else 'Tampilkan' }}</button></form>
+          <form method="post" action="/admin/products/{{ p.id }}/delete" onsubmit="return confirm('Hapus produk ini?')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button class="danger" type="submit">Hapus</button></form>
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="6">Belum ada produk.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <div class="rowhead" style="margin-top:48px"><h2>Pengguna terbaru</h2></div>
+  <div class="tablewrap"><table class="dt">
+    <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Terdaftar</th></tr></thead>
+    <tbody>{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ 'Admin' if u.is_admin else 'Pelanggan' }}</td><td>{{ u.created_at.replace('T', ' ') }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div></section>
+{% endblock %}

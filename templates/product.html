@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pimg %}
+{% set active = 'shop' %}
+{% block title %}{{ p.name }} – TrackWise{% endblock %}
+{% block content %}
+<section class="sec"><div class="wrap">
+  <div class="crumb dark"><a href="/">Home</a> / <a href="/shop">Shop</a> / {{ p.name }}</div>
+  <div class="pdetail">
+    <div class="pimg big">{{ pimg(p) }}</div>
+    <div>
+      <span class="tag{% if p.category == 'device' %} g{% endif %}">{{ 'GPS Device' if p.category == 'device' else 'Sensor' }}</span>
+      <h1>{{ p.name }}</h1>
+      <div class="pprice xl">{{ p.price|rp }}</div>
+      {% if p.price_bulk %}
+      <table class="ptable"><thead><tr><th>Quantity</th><th>Price / unit</th></tr></thead>
+        <tbody><tr><td>1 Unit</td><td>{{ p.price|rp }}</td></tr><tr><td>&gt; 5 Units</td><td>{{ p.price_bulk|rp }}</td></tr></tbody></table>
+      {% else %}<p class="muted">Harga tetap per unit.</p>{% endif %}
+      {% if p.description %}<p class="desc">{{ p.description }}</p>{% endif %}
+      <div class="actions">
+        <a class="btn" href="https://wa.me/{{ wa }}?text={{ ('Halo TrackWise, saya tertarik dengan ' ~ p.name ~ '.')|urlencode }}" target="_blank" rel="noopener">Pesan / Tanya via WhatsApp</a>
+        <a class="btn ghostd" href="/shop">&larr; Kembali ke Shop</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

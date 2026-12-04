@@ -1,0 +1,1 @@
+{% macro pimg(p) %}{% if p.image %}<img class="pic" src="{{ url_for('image', name=p.image) }}" alt="{{ p.name }}" loading="lazy">{% else %}<svg class="ill" role="img" aria-label="{{ p.name }}"><use href="#ill-{{ 'map' if p.category == 'device' else 'fuel' }}"/></svg>{% endif %}{% endmacro %}
