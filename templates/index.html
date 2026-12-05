@@ -264,7 +264,7 @@ img.ill{object-fit:cover}
 .fc{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:#fff}
 .fc span{color:#5B9BFF;font-weight:800;font-size:13px;letter-spacing:.14em}
 .fc h3{font-size:clamp(22px,2.4vw,30px);margin:6px 0 0}
-.aph{position:relative}.aph .ill{border-radius:36px;aspect-ratio:4/3;height:auto}
+.aph{position:relative}.aph .ill,.aph img{display:block;width:100%;border-radius:36px;aspect-ratio:4/3;height:auto;object-fit:cover}
 .aph .badge{position:absolute;right:-28px;bottom:-22px;background:#0A1222;color:#E8EEF7;border-radius:20px;padding:22px 26px;font-size:15px;max-width:260px;line-height:1.35}
 .aph .badge b{display:block;font-size:40px;color:#5B9BFF;line-height:1;margin-bottom:6px}
 dialog{max-width:1000px;border-radius:32px;overflow:hidden}
@@ -282,6 +282,7 @@ dialog h2{font-size:clamp(32px,4vw,46px);margin:6px 0 10px}
 @media (max-width:1000px){#tiles{grid-template-columns:repeat(3,1fr)}.reqd{grid-column:1/-1;padding:18px;grid-auto-flow:column;justify-content:center}.fgrid{gap:24px}}
 @media (max-width:760px){.dg{grid-template-columns:1fr}.dimg .ill{min-height:0;height:190px}.two2{grid-template-columns:1fr}.aph .badge{right:12px}.arrows{right:16px}}
 @media (max-width:560px){#tiles{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}.fcard{aspect-ratio:1/1}}
+.about .wrap{grid-template-columns:1fr !important}.about .aph .badge{left:auto !important;right:24px !important;bottom:24px !important}
 </style>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}<main>
@@ -307,7 +308,7 @@ dialog h2{font-size:clamp(32px,4vw,46px);margin:6px 0 10px}
 
 <section class="sec about" id="about" style="padding-top:0">
   <div class="wrap">
-    <div class="aph"><svg class="ill " aria-hidden="true"><use href="#ill-team"/></svg><div class="badge"><b>2023</b>Established in Yogyakarta, Indonesia</div></div>
+    <div class="aph"><img src="/static/img/about.webp" alt="Our team"><div class="badge"><b>2023</b>Established in Yogyakarta, Indonesia</div></div>
     <div>
       <small style="color:var(--blue);font-weight:600">Welcome to TrackWise</small>
       <h2>A New Vision of Tracking System</h2>
