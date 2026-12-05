@@ -280,6 +280,7 @@ footer{background:#060E1B}
 .side .btn.out{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:12px}
 .phero.img.tall{padding:110px 0 100px}
 @media (max-width:980px){.det{grid-template-columns:1fr}.side{position:static}.mini{grid-template-columns:1fr}}
+.det{grid-template-columns:1fr!important}.mini{grid-template-columns:repeat(3,1fr)}.side{position:static!important;padding:36px 40px 40px;border-radius:36px}.side img{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;border-radius:28px;margin-bottom:32px}.side h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:20px}.side ul{font-size:20px;gap:18px;margin-bottom:28px}.side li{padding-left:34px}.side li::before{left:2px;width:12px;height:12px}@media (max-width:760px){.mini{grid-template-columns:1fr}.side img{aspect-ratio:16/9}.side{padding:24px}}
 </style>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}<main>
@@ -292,7 +293,7 @@ footer{background:#060E1B}
 <div class="mini"><div><h3>Dispatch Visibility</h3><p>See which deliveries are assigned, in progress, delayed or completed in a more organized manner.</p></div><div><h3>Shipment Monitoring</h3><p>Track shipment progress and route movement to support better control over delivery activity.</p></div><div><h3>Delivery Confirmation</h3><p>Support proof of delivery updates to confirm the final delivery status more clearly.</p></div></div>
 <h3 class="uc">Common delivery workflow</h3>
 <div class="mini"><div><span class="nb">01</span><h3>Order & Dispatch</h3><p>Register delivery tasks and assign shipment movement to the relevant team or vehicle.</p></div><div><span class="nb">02</span><h3>Track Courier / Shipment</h3><p>Monitor route movement and shipment progress while the delivery is ongoing.</p></div><div><span class="nb">03</span><h3>Completion & Confirmation</h3><p>Confirm delivery completion and record the final status for operational follow-up.</p></div></div></div>
-<aside class="side"><svg class="ill " aria-hidden="true"><use href="#ill-truck"/></svg><h3>What this service can support</h3><ul><li>Delivery route monitoring</li><li>Shipment progress information</li><li>Courier activity visibility</li><li>Proof of delivery process</li></ul>
+<aside class="side"><img src="/static/img/service-delivery.webp" alt="Delivery Tracking" loading="lazy"><h3>What this service can support</h3><ul><li>Delivery route monitoring</li><li>Shipment progress information</li><li>Courier activity visibility</li><li>Proof of delivery process</li></ul>
 <a class="btn" href="/contact">Request Consultation</a><a class="btn out" href="/services">Back to Services</a></aside>
 </div></section><section class="cta"><div class="wrap"><small>Delivery operations</small><h2>Make delivery and shipment activity easier to monitor.</h2><a class="btn white" href="/contact">Contact Us &rarr;</a></div></section></main>{% endraw %}
 {% endblock %}

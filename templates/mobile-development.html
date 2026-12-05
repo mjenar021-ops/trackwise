@@ -280,6 +280,7 @@ footer{background:#060E1B}
 .side .btn.out{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:12px}
 .phero.img.tall{padding:110px 0 100px}
 @media (max-width:980px){.det{grid-template-columns:1fr}.side{position:static}.mini{grid-template-columns:1fr}}
+.det{grid-template-columns:1fr!important}.mini{grid-template-columns:repeat(3,1fr)}.side{position:static!important;padding:36px 40px 40px;border-radius:36px}.side img{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;border-radius:28px;margin-bottom:32px}.side h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:20px}.side ul{font-size:20px;gap:18px;margin-bottom:28px}.side li{padding-left:34px}.side li::before{left:2px;width:12px;height:12px}@media (max-width:760px){.mini{grid-template-columns:1fr}.side img{aspect-ratio:16/9}.side{padding:24px}}
 </style>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}<main>
@@ -292,7 +293,7 @@ footer{background:#060E1B}
 <div class="mini"><div><h3>Faster Communication</h3><p>Deliver operational instructions and updates in a more direct and timely way.</p></div><div><h3>Better User Experience</h3><p>Simple interfaces help users complete actions quickly, even in active field conditions.</p></div><div><h3>Data from the Field</h3><p>Capture location, status, photos and updates from mobile users as part of the workflow.</p></div></div>
 <h3 class="uc">Example mobile scenarios</h3>
 <div class="mini"><div><span class="nb">01</span><h3>Driver App</h3><p>View routes, confirm tasks and send live updates during delivery or operational movement.</p></div><div><span class="nb">02</span><h3>Supervisor App</h3><p>Monitor team activity, approve actions and review performance while away from the office.</p></div><div><span class="nb">03</span><h3>Customer App</h3><p>Provide order, shipment or service visibility through a simple mobile experience.</p></div></div></div>
-<aside class="side"><svg class="ill " aria-hidden="true"><use href="#ill-phone"/></svg><h3>What this service can support</h3><ul><li>Operational mobile application</li><li>Tracking companion app</li><li>Approval and field update tools</li><li>Customer service mobility</li></ul>
+<aside class="side"><img src="/static/img/service-mobile.webp" alt="Mobile Development" loading="lazy"><h3>What this service can support</h3><ul><li>Operational mobile application</li><li>Tracking companion app</li><li>Approval and field update tools</li><li>Customer service mobility</li></ul>
 <a class="btn" href="/contact">Request Consultation</a><a class="btn out" href="/services">Back to Services</a></aside>
 </div></section><section class="cta"><div class="wrap"><small>Mobile workflow</small><h2>Give your teams the tools they need wherever they are.</h2><a class="btn white" href="/contact">Contact Us &rarr;</a></div></section></main>{% endraw %}
 {% endblock %}
