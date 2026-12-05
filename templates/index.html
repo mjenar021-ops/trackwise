@@ -257,8 +257,8 @@ img.ill{object-fit:cover}
 .tile span{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted);margin-top:14px}
 .reqd{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#2563EB,#1D4ED8);font-size:22px;line-height:1.15;padding:20px}
 .reqd i{font-style:normal;font-size:26px}
-.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
-.fcard{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:.7;background:#0B1E38}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:36px}
+.fcard{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1.03;background:#0B1E38}
 .fcard .ill{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,11,21,.92))}
 .fc{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:#fff}
@@ -279,9 +279,9 @@ dialog h2{font-size:clamp(32px,4vw,46px);margin:6px 0 10px}
 .dialog .dc h3,.dc h3{font-size:18px;color:var(--ink);margin:0 0 8px}
 .dc p{margin:0;color:var(--muted)}.dc ul{margin:0;padding-left:20px;color:var(--muted)}
 .btn.dk{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-@media (max-width:1000px){#tiles{grid-template-columns:repeat(3,1fr)}.reqd{grid-column:1/-1;padding:18px;grid-auto-flow:column;justify-content:center}.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){#tiles{grid-template-columns:repeat(3,1fr)}.reqd{grid-column:1/-1;padding:18px;grid-auto-flow:column;justify-content:center}.fgrid{gap:24px}}
 @media (max-width:760px){.dg{grid-template-columns:1fr}.dimg .ill{min-height:0;height:190px}.two2{grid-template-columns:1fr}.aph .badge{right:12px}.arrows{right:16px}}
-@media (max-width:560px){#tiles{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}.fcard{aspect-ratio:1.1}}
+@media (max-width:560px){#tiles{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}.fcard{aspect-ratio:1/1}}
 </style>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}<main>
