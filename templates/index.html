@@ -160,6 +160,7 @@ nav a[aria-current]{background:rgba(255,255,255,.08);box-shadow:inset 0 -2px 0 #
 @media (max-width:700px){.cta .wrap{grid-template-columns:1fr}.cta .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:20px}}
 footer{background:#060E1B}
 .ill{display:block;width:100%;aspect-ratio:400/260;height:auto}
+img.ill{object-fit:cover}
 .ph.i{display:block;padding:0;font-size:0;background:none;height:auto!important}
 .about .ph.i{aspect-ratio:4/3;overflow:hidden}.about .ph.i .ill{height:100%;aspect-ratio:auto}
 .svcs .ph.i,.card .ph.i{border-radius:0;overflow:hidden}
@@ -302,7 +303,7 @@ dialog h2{font-size:clamp(32px,4vw,46px);margin:6px 0 10px}
 <!-- ===== [EDIT 4] FLEET INTELLIGENCE: tiap .fcard = 1 kartu ===== -->
 <section class="sec"><div class="wrap">
 <div class="split"><div><span class="kick">Fleet Intelligence</span><h2 style="font-size:clamp(32px,4.6vw,54px);margin:0">Built for Better Fleet Operations</h2></div><p>Manage fleet visibility, driver activity, delivery operations, and reporting through a connected tracking ecosystem.</p></div>
-<div class="fgrid"><article class="fcard"><svg class="ill" aria-hidden="true"><use href="#ill-map"/></svg><div class="fc"><span>01</span><h3>Realtime Tracking</h3></div></article><article class="fcard"><svg class="ill" aria-hidden="true"><use href="#ill-admin"/></svg><div class="fc"><span>02</span><h3>Driver Management</h3></div></article><article class="fcard"><svg class="ill" aria-hidden="true"><use href="#ill-delivery"/></svg><div class="fc"><span>03</span><h3>Delivery Management</h3></div></article><article class="fcard"><svg class="ill" aria-hidden="true"><use href="#ill-report"/></svg><div class="fc"><span>04</span><h3>Reporting</h3></div></article></div></div></section>
+<div class="fgrid"><article class="fcard"><img class="ill" src="/static/img/card-tracking.webp" alt="Realtime Tracking" loading="lazy"><div class="fc"><span>01</span><h3>Realtime Tracking</h3></div></article><article class="fcard"><img class="ill" src="/static/img/card-driver.webp" alt="Driver Management" loading="lazy"><div class="fc"><span>02</span><h3>Driver Management</h3></div></article><article class="fcard"><img class="ill" src="/static/img/card-delivery.webp" alt="Delivery Management" loading="lazy"><div class="fc"><span>03</span><h3>Delivery Management</h3></div></article><article class="fcard"><img class="ill" src="/static/img/card-reporting.webp" alt="Reporting" loading="lazy"><div class="fc"><span>04</span><h3>Reporting</h3></div></article></div></div></section>
 
 <section class="sec about" id="about" style="padding-top:0">
   <div class="wrap">
@@ -369,6 +370,7 @@ dialog h2{font-size:clamp(32px,4vw,46px);margin:6px 0 10px}
 {% endblock %}
 {% block scripts %}{% raw %}<script>
 /* ===== DATA YANG BISA LU EDIT: [judul, deskripsi] ===== */
+var IMG={map:'feature-tracking.webp',fuel:'feature-sensors.webp',admin:'feature-security.webp',analytics:'feature-integration.webp',phone:'feature-mobile-apps.webp'};
 var FEATURES=[
  /* [nama, deskripsi, overview, business value, [highlights], gambar] */
  ["Tracking","Monitor vehicle movement more clearly with real-time location, trip visibility, and route awareness.","GPS Tracking helps fleet teams know where vehicles are, how they move, and which routes are being used. It supports daily coordination by presenting movement data in a simple and operationally useful view.","This feature can improve dispatch visibility, reduce uncertainty during trips, and help teams respond faster when vehicle movement needs attention.",["Realtime vehicle location and route visibility","Trip playback and journey history review","Location pin, geofence, and route-based monitoring"],"map"],
@@ -407,9 +409,9 @@ var DEVICES=[
   var t=$('#tiles'),dlg=$('#dlg');
   FEATURES.forEach(function(f){
     var b=document.createElement('button');b.className='tile';
-    b.innerHTML='<div class="ico"><svg class="ill" aria-hidden="true"><use href="#ill-'+f[5]+'"/></svg></div><b>'+f[0]+'</b><span>Click for details</span>';
+    b.innerHTML='<div class="ico"><img class="ill" src="/static/img/'+IMG[f[5]]+'" alt="'+f[0]+'"></div><b>'+f[0]+'</b><span>Click for details</span>';
     b.onclick=function(){
-      $('#dimg').innerHTML='<svg class="ill" aria-hidden="true"><use href="#ill-'+f[5]+'"/></svg>';
+      $('#dimg').innerHTML='<img class="ill" src="/static/img/'+IMG[f[5]]+'" alt="'+f[0]+'">';
       $('#dt').textContent=f[0];$('#dd').textContent=f[1];$('#dov').textContent=f[2];$('#dbv').textContent=f[3];
       $('#dkh').innerHTML=f[4].map(function(x){return'<li>'+x+'</li>'}).join('');
       dlg.showModal();
