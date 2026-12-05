@@ -261,7 +261,8 @@ footer{background:#060E1B}
 @media (max-width:1000px){.infos{grid-template-columns:1fr 1fr}.mods{grid-template-columns:1fr}.mod.c{max-width:none}}
 @media (max-width:860px){.two,.big,.split,.cwrap,.vm,.sat{grid-template-columns:1fr}.big.rev .shot{order:0}.big{padding:24px}.kf.c2 ul{grid-template-columns:1fr}.form .g{grid-template-columns:1fr}.form{padding:28px}}
 @media (max-width:560px){.infos{grid-template-columns:1fr}}
-.svcs .b{position:relative}.bn{position:absolute;right:24px;top:18px;font-size:46px;font-weight:800;color:var(--line);line-height:1}</style>{% endraw %}{% endblock %}
+.svcs .b{position:relative}.bn{position:absolute;right:24px;top:18px;font-size:46px;font-weight:800;color:var(--line);line-height:1}#services{text-align:center}#services .lead{margin-left:auto;margin-right:auto;font-size:20px;max-width:70ch}.svcs,#services .note{text-align:left}.svcs .card{border-radius:36px}.svcs .ph.i{position:relative;aspect-ratio:16/10;display:block}.svcs .ph.i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.svcs .card .b{padding:36px 44px 40px}.svcs .tag{font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:14px 26px;background:#E7EEFF;border-color:#E7EEFF;color:#1D4ED8}.svcs .tag.g{background:#E7EEFF;border-color:#E7EEFF;color:#1D4ED8}.svcs .card h3{font-size:clamp(28px,3.2vw,44px);margin:26px 0 14px}.svcs .card p{font-size:19px}.svcs ul{list-style:none;padding:0;display:grid;gap:12px;font-size:19px}.svcs li{position:relative;padding-left:32px}.svcs li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:50%;background:#2563EB}.svcs .more{font-weight:800;font-size:21px;text-decoration:none}.bn{font-size:60px!important;top:30px!important;right:40px!important}
+</style>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}<main>
 <!-- ===== [EDIT 3] HERO HALAMAN ===== -->
@@ -274,21 +275,21 @@ footer{background:#060E1B}
 </div></section>
 
 <section class="sec" id="services"><div class="wrap">
-  <span class="kick">Four core service areas</span>
-  <h2>Four core service areas</h2>
+  <span class="kick">Explore our services</span>
+  <h2>Four Core Service Areas</h2>
   <p class="lead">Each service card below can be opened to view more detail. The information pages are designed to explain the solution focus, benefits and implementation value of each service area.</p>
   <!-- ===== [EDIT 4] KARTU LAYANAN: tiap <article class="card"> = 1 layanan. Ganti label, judul, deskripsi, poin <li>, link ===== -->
   <div class="g2 svcs">
-    <article class="card"><div class="ph i"><svg class="ill " aria-hidden="true"><use href="#ill-dash"/></svg></div><div class="b"><span class="tag">Feature</span><span class="bn">01</span><h3>Application Development</h3>
+    <article class="card"><div class="ph i"><img src="/static/img/service-application.webp" alt="Application Development" loading="lazy"></div><div class="b"><span class="tag">Feature</span><span class="bn">01</span><h3>Application Development</h3>
       <p>Custom web-based business applications to streamline operations, centralize information and improve control across your workflow.</p>
       <ul><li>Business process automation</li><li>Dashboard &amp; reporting modules</li><li>System integration readiness</li></ul><a class="more" href="/services/application-development">View service detail &rarr;</a></div></article>
-    <article class="card"><div class="ph i"><svg class="ill " aria-hidden="true"><use href="#ill-phone"/></svg></div><div class="b"><span class="tag">Feature</span><span class="bn">02</span><h3>Mobile Development</h3>
+    <article class="card"><div class="ph i"><img src="/static/img/service-mobile.webp" alt="Mobile Development" loading="lazy"></div><div class="b"><span class="tag">Feature</span><span class="bn">02</span><h3>Mobile Development</h3>
       <p>Mobile experiences for field teams, drivers and operational users to keep work moving from anywhere and at any time.</p>
       <ul><li>Operational mobile apps</li><li>Field update workflow</li><li>Driver and user convenience</li></ul><a class="more" href="/services/mobile-development">View service detail &rarr;</a></div></article>
-    <article class="card"><div class="ph i"><svg class="ill " aria-hidden="true"><use href="#ill-map"/></svg></div><div class="b"><span class="tag g">Main</span><span class="bn">03</span><h3>GPS Tracking System</h3>
+    <article class="card"><div class="ph i"><img src="/static/img/service-gps.webp" alt="GPS Tracking System" loading="lazy"></div><div class="b"><span class="tag g">Main</span><span class="bn">03</span><h3>GPS Tracking System</h3>
       <p>Real-time monitoring for vehicle position, activity, driver behavior, sensor input and fleet visibility through one platform.</p>
       <ul><li>Realtime location visibility</li><li>Alert and sensor monitoring</li><li>Fleet reporting insights</li></ul><a class="more" href="/services/gps-tracking-system">View service detail &rarr;</a></div></article>
-    <article class="card"><div class="ph i"><svg class="ill " aria-hidden="true"><use href="#ill-delivery"/></svg></div><div class="b"><span class="tag g">Main</span><span class="bn">04</span><h3>Delivery Tracking &amp; Shipment Monitoring</h3>
+    <article class="card"><div class="ph i"><img src="/static/img/service-delivery.webp" alt="Delivery Tracking" loading="lazy"></div><div class="b"><span class="tag g">Main</span><span class="bn">04</span><h3>Delivery Tracking &amp; Shipment Monitoring</h3>
       <p>Track deliveries, monitor shipment progress and follow courier movement from dispatch planning until delivery completion.</p>
       <ul><li>Delivery route visibility</li><li>Shipment progress updates</li><li>Proof of delivery workflow</li></ul><a class="more" href="/services/delivery-tracking">View service detail &rarr;</a></div></article>
   </div>
