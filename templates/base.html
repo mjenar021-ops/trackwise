@@ -8,11 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 {% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">{% endblock %}
 <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+<link rel="icon" type="image/webp" href="/static/img/logo-trackwise.webp">
+<style>.brand-logo{width:44px;height:44px;border-radius:12px;flex:none;display:block}</style>
 </head>
 <body>
 {% include '_sprite.html' %}
 <header><div class="wrap">
-  <a class="brand" href="/"><i>T</i><span>TrackWise<small>GPS Tracking System</small></span></a>
+  <a class="brand" href="/"><img class="brand-logo" src="/static/img/logo-trackwise.webp" alt="TrackWise" width="44" height="44"><span>TrackWise<small>GPS Tracking System</small></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>
     {% set items = [('home','/','Home'),('services','/services','Services'),('fleet','/fleet-platform','Fleet Platform'),('price','/price','Price'),('shop','/shop','Shop'),('about','/about','About Us'),('contact','/contact','Contact')] %}
@@ -28,7 +30,7 @@
 {% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="wrap flashes">{% for c, m in msgs %}<div class="flash {{ c }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
 {% block content %}{% endblock %}
 <footer id="contact"><div class="wrap"><div class="cols">
-  <div><a class="brand" href="/"><i>T</i><span>TrackWise<small>GPS Tracking System</small></span></a><p style="margin-top:14px">Create a better future!</p></div>
+  <div><a class="brand" href="/"><img class="brand-logo" src="/static/img/logo-trackwise.webp" alt="TrackWise" width="44" height="44"><span>TrackWise<small>GPS Tracking System</small></span></a><p style="margin-top:14px">Create a better future!</p></div>
   <div><h3>Quick links</h3><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/fleet-platform">Fleet Platform</a></li><li><a href="/shop">Shop</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact</a></li></ul></div>
   <div><h3>Have a question?</h3><p>Tadeus Coworking, Yogyakarta, Indonesia</p><p><a href="mailto:trackwise10@gmail.com">trackwise10@gmail.com</a></p><p><a href="https://wa.me/{{ wa }}">081225664725</a> - Phone/WA</p></div>
 </div><div class="copy">&copy; 2026 TrackWise. All rights reserved.</div></div></footer>
