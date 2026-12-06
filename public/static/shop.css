@@ -108,3 +108,8 @@ input:focus,select:focus,textarea:focus{outline-color:rgba(15,118,110,.4);border
 .big,.info{box-shadow:none}
 #tiles{box-shadow:0 24px 50px -34px rgba(6,43,40,.5)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bdg,:root:not([data-theme="light"]) .info .ic,:root:not([data-theme="light"]) .tag.g,:root:not([data-theme="light"]) .mod .n{color:#5FD3C5}}
+/* TRACKWISE PRICE FIX */
+.sc .pr,.range{color:#0F766E}
+.tb th{background:#0F766E}
+.bdg2,.pp{background:var(--soft);color:#0F766E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc .pr,:root:not([data-theme="light"]) .range,:root:not([data-theme="light"]) .bdg2,:root:not([data-theme="light"]) .pp{color:#5FD3C5}}
