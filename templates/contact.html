@@ -251,7 +251,7 @@ footer{background:#060E1B}
 .form h2{font-size:clamp(30px,4vw,46px)}
 .form .g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form label{display:block;font-weight:600;font-size:14px;margin:18px 0 8px}
-.form input,.form textarea{width:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit}
+.form input,.form textarea,.form select{width:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit}
 .form textarea{min-height:130px;resize:vertical}
 .form .btn{margin-top:22px}
 .mapbox{position:relative;border-radius:36px;overflow:hidden;min-height:440px;background:#0B1E38}
@@ -280,9 +280,11 @@ footer{background:#060E1B}
 <div class="cwrap" style="text-align:left">
 <div class="form"><span class="kick">Send a message</span><h2>How can we help?</h2>
 <!-- ===== [EDIT 5] EMAIL TUJUAN FORM: ganti alamat di variabel TO pada script bawah ===== -->
-<form id="cf"><div class="g"><div><label for="n">Your Name</label><input id="n" placeholder="Your Name" required></div><div><label for="e">Your Email</label><input id="e" type="email" placeholder="Your Email" required></div></div>
-<label for="s">Subject</label><input id="s" placeholder="Subject">
-<label for="m">Message</label><textarea id="m" placeholder="Tell us about your fleet or project" required></textarea>
+<form id="cf" method="post" action="/contact#cf">{% endraw %}<input type="hidden" name="_csrf" value="{{ csrf() }}">{% raw %}
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website</label><input name="website" tabindex="-1" autocomplete="off"></div>
+<div class="g"><div><label for="n">Your Name</label><input id="n" name="name" placeholder="Your Name" required maxlength="80"></div><div><label for="e">Your Email</label><input id="e" name="email" type="email" placeholder="Your Email" required maxlength="120"></div></div>
+<div class="g"><div><label for="p">WhatsApp / Phone</label><input id="p" name="phone" placeholder="08xxxxxxxxxx" maxlength="30"></div><div><label for="s">Subject</label><select id="s" name="subject"><option>Request a demo</option><option>Pricing inquiry</option><option>Technical support</option><option>Partnership</option><option>Other</option></select></div></div>
+<label for="m">Message</label><textarea id="m" name="message" placeholder="Tell us about your fleet or project" required maxlength="2000"></textarea>
 <button class="btn" type="submit">Send Message</button></form></div>
 <div class="mapbox"><iframe class="ill" title="Lokasi TrackWise" style="border:0" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3953.1186029533064!2d110.383568!3d-7.777247!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59b03c9f175d%3A0xda61305c377e0b7d!2sTadeus%20Coworking%20%26%20Cafe!5e0!3m2!1sid!2sus!4v1796587385984!5m2!1sid!2sus" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></div></section>
@@ -290,8 +292,5 @@ footer{background:#060E1B}
 {% endblock %}
 {% block scripts %}{% raw %}<script>
 (function(){var m=document.querySelector('.menu'),n=document.getElementById('nav');m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)}})();
-var TO='trackwise10@gmail.com';
-document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();
-var g=function(i){return document.getElementById(i).value};
-location.href='mailto:'+TO+'?subject='+encodeURIComponent(g('s')||'Message from website')+'&body='+encodeURIComponent('Name: '+g('n')+'\nEmail: '+g('e')+'\n\n'+g('m'))});
+var q=new URLSearchParams(location.search).get('subject');if(q==='demo'){document.getElementById('s').value='Request a demo'}
 </script>{% endraw %}{% endblock %}

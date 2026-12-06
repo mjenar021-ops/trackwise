@@ -8,12 +8,12 @@ import re
 import secrets
 import sqlite3
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import wraps
 
 import click
 from flask import (Flask, Response, abort, flash, g, redirect, render_template,
-                   request, session, url_for)
+                   render_template_string, request, session, url_for)
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
@@ -91,6 +91,15 @@ SCHEMA = [
       name TEXT PRIMARY KEY,
       mime TEXT NOT NULL,
       data {BLOB} NOT NULL)""",
+    """CREATE TABLE IF NOT EXISTS messages(
+      id {PK},
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      subject TEXT NOT NULL,
+      message TEXT NOT NULL,
+      emailed INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL)""",
 ]
 
 # (nama, kategori, harga, harga >5 unit, deskripsi, label)
@@ -326,8 +335,63 @@ def about():
     return render_template("about.html")
 
 
-@app.route("/contact")
+CONTACT_SUBJECTS = ("Request a demo", "Pricing inquiry", "Technical support", "Partnership", "Other")
+
+
+def send_contact_mail(name, email, phone, subject, message):
+    """Kirim notifikasi email lewat SMTP. Aktif kalau SMTP_USER dan SMTP_PASS diisi di environment."""
+    user = os.environ.get("SMTP_USER", "").strip()
+    pw = os.environ.get("SMTP_PASS", "").strip()
+    to = os.environ.get("MAIL_TO", user).strip()
+    if not (user and pw and to):
+        return False
+    try:
+        import smtplib
+        import ssl
+        from email.message import EmailMessage
+        msg = EmailMessage()
+        msg["Subject"] = "[TrackWise] " + subject
+        msg["From"] = user
+        msg["To"] = to
+        msg["Reply-To"] = email
+        msg.set_content("Name: %s\nEmail: %s\nPhone: %s\nSubject: %s\n\n%s" % (name, email, phone or "-", subject, message))
+        with smtplib.SMTP(os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "587")), timeout=8) as srv:
+            srv.starttls(context=ssl.create_default_context())
+            srv.login(user, pw)
+            srv.send_message(msg)
+        return True
+    except Exception:
+        return False
+
+
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
+    if request.method == "POST":
+        f = request.form
+        if f.get("website"):   # kolom jebakan untuk bot: manusia tidak mengisinya
+            flash("Terima kasih! Pesan Anda sudah kami terima.", "ok")
+            return redirect(url_for("contact"))
+        name = f.get("name", "").strip()[:80]
+        email = f.get("email", "").strip().lower()[:120]
+        phone = f.get("phone", "").strip()[:30]
+        subject = f.get("subject", "")
+        message = f.get("message", "").strip()[:2000]
+        if subject not in CONTACT_SUBJECTS:
+            subject = "Other"
+        if not name or not message or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+            flash("Nama, email yang valid, dan pesan wajib diisi.", "error")
+            return render_template("contact.html")
+        db = get_db()
+        since = (datetime.now() - timedelta(hours=1)).isoformat(timespec="seconds")
+        if db.scalar("SELECT COUNT(*) FROM messages WHERE email=? AND created_at>?", (email, since)) >= 5:
+            flash("Terlalu banyak pesan dari email ini. Coba lagi nanti.", "error")
+            return render_template("contact.html")
+        sent = send_contact_mail(name, email, phone, subject, message)
+        db.execute("INSERT INTO messages(name,email,phone,subject,message,emailed,created_at) VALUES(?,?,?,?,?,?,?)",
+                   (name, email, phone, subject, message, 1 if sent else 0, datetime.now().isoformat(timespec="seconds")))
+        db.commit()
+        flash("Terima kasih! Pesan Anda sudah kami terima. Tim kami akan menghubungi dalam 1x24 jam.", "ok")
+        return redirect(url_for("contact"))
     return render_template("contact.html")
 
 
@@ -461,6 +525,24 @@ def _read_product_form():
         "badge": f.get("badge", "").strip(),
         "active": 1 if f.get("active") else 0,
     }
+
+
+MESSAGES_TPL = """{% extends "base.html" %}{% set active = 'admin' %}
+{% block title %}Pesan masuk - TrackWise{% endblock %}
+{% block content %}
+<section class="shero"><div class="wrap"><small class="ey d">Panel admin</small><h1>Pesan masuk</h1><p>{{ rows|length }} pesan terbaru dari form Contact.</p></div></section>
+<section class="sec"><div class="wrap">
+{% for r in rows %}<div class="stat" style="text-align:left;margin-bottom:14px"><b style="font-size:18px">{{ r['subject'] }}</b><span>{{ r['name'] }} &middot; <a href="mailto:{{ r['email'] }}">{{ r['email'] }}</a>{% if r['phone'] %} &middot; {{ r['phone'] }}{% endif %} &middot; {{ r['created_at'] }}</span><p style="margin-top:10px;white-space:pre-wrap">{{ r['message'] }}</p></div>
+{% else %}<p>Belum ada pesan.</p>{% endfor %}
+<p><a class="btn" href="{{ url_for('admin_dashboard') }}">&larr; Kembali ke dashboard</a></p></div></section>
+{% endblock %}"""
+
+
+@app.route("/admin/messages")
+@admin_required
+def admin_messages():
+    rows = get_db().execute("SELECT * FROM messages ORDER BY id DESC LIMIT 100").fetchall()
+    return render_template_string(MESSAGES_TPL, rows=rows)
 
 
 @app.route("/admin/products/new", methods=["GET", "POST"])
