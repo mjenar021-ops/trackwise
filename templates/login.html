@@ -2,19 +2,116 @@
 {% set active = 'login' %}
 {% block title %}Login – TrackWise{% endblock %}
 {% block content %}
-<section class="sec"><div class="wrap">
-  <div class="authcard">
-    <small class="ey">Akun</small>
+{% raw %}<style>
+.lg-page{padding:56px 0 72px}
+.lg{display:grid;grid-template-columns:1.02fr .98fr;max-width:1060px;margin:0 auto;border-radius:34px;overflow:hidden;background:var(--panel,#fff);box-shadow:0 40px 80px -50px rgba(4,30,32,.55),0 0 0 1px var(--line,#e2e8e6)}
+.lg-side{position:relative;overflow:hidden;padding:52px 46px;color:#eafffd;display:flex;flex-direction:column;justify-content:center;min-height:580px;background:radial-gradient(460px 340px at 88% 6%,rgba(45,235,225,.30),transparent 70%),radial-gradient(380px 300px at 0% 100%,rgba(20,150,170,.25),transparent 70%),linear-gradient(155deg,#05161b 0%,#093036 60%,#0a3b40 100%)}
+.lg-grid{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(45,235,225,.06) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(45,235,225,.06) 0 1px,transparent 1px 56px);-webkit-mask-image:radial-gradient(520px 420px at 70% 30%,#000 25%,transparent 80%);mask-image:radial-gradient(520px 420px at 70% 30%,#000 25%,transparent 80%)}
+.lg-side>*{position:relative}
+.lg-side>.lg-grid{position:absolute}
+.lg-logo{width:68px;height:68px;border-radius:18px;display:block;margin-bottom:26px;box-shadow:0 0 34px rgba(45,235,225,.45)}
+.lg-ey{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7ff3ea;margin-bottom:14px}
+.lg-ey:before{content:"";width:30px;height:2px;background:currentColor}
+.lg-side h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 24px;color:#f1fffd;max-width:17ch}
+.lg-points{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:14px;color:#a9dcd8;font-size:15.5px}
+.lg-points li{position:relative;padding-left:36px}
+.lg-points li:before{content:"\2713";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:8px;background:rgba(45,235,225,.16);border:1px solid rgba(45,235,225,.5);color:#59f0e4;display:grid;place-items:center;font-size:13px;font-weight:800}
+.lg-route{width:100%;max-width:360px;height:auto;filter:drop-shadow(0 0 10px rgba(45,235,225,.45))}
+.lg-form{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}
+.lg-k{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0e8f8a;margin-bottom:10px}
+.lg-k:before{content:"";width:9px;height:9px;border-radius:50%;background:#f5b83d}
+.lg-form h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;color:var(--ink,#0f2a2a)}
+.lg-sub{margin:0 0 24px;color:var(--muted,#5b6b6b);font-size:15.5px}
+.lg-flash{padding:12px 14px;border-radius:12px;font-size:14.5px;margin-bottom:18px;color:var(--ink,#0f2a2a);border:1px solid rgba(214,60,60,.45);border-left-width:4px;background:rgba(214,60,60,.10)}
+.lg-flash.ok{border-color:rgba(20,160,120,.5);background:rgba(20,160,120,.10)}
+.lg-form label{display:block;font-weight:700;font-size:14px;margin:0 0 8px;color:var(--ink,#0f2a2a)}
+.lg-f{position:relative;margin-bottom:18px}
+.lg-f svg.ic{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--muted,#5b6b6b);pointer-events:none}
+.lg-f input{width:100%;height:54px;padding:0 48px 0 46px;border-radius:14px;border:1.5px solid var(--line,#dfe6e4);background:var(--bg,#f5f4f0);color:var(--ink,#0f2a2a);font:inherit;font-size:16px;outline:0;transition:border-color .15s,box-shadow .15s}
+.lg-f input:focus{border-color:#19c9bd;box-shadow:0 0 0 4px rgba(25,201,189,.22)}
+.lg-eye{position:absolute;right:7px;top:50%;margin-top:-20px;width:40px;height:40px;border:0;background:none;color:var(--muted,#5b6b6b);cursor:pointer;border-radius:10px;display:grid;place-items:center}
+.lg-eye:hover{color:var(--ink,#0f2a2a)}
+.lg-eye svg{width:20px;height:20px}
+.lg-eye .off{display:none}
+.lg-eye[aria-pressed="true"] .on{display:none}
+.lg-eye[aria-pressed="true"] .off{display:block}
+.lg-row{display:flex;justify-content:flex-end;margin:-6px 0 20px;font-size:14px}
+.lg-row a{color:#0e8f8a;font-weight:600}
+.lg-btn{width:100%;height:56px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:16px;font-weight:800;color:#032322;background:linear-gradient(135deg,#27e3d4,#10a3a8);box-shadow:0 16px 30px -16px rgba(16,180,180,.9);transition:transform .15s,filter .15s}
+.lg-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.lg-btn:focus-visible{outline:3px solid #19c9bd;outline-offset:3px}
+.lg-btn[disabled]{opacity:.7;cursor:wait;transform:none}
+.lg-alt{margin:22px 0 0;color:var(--muted,#5b6b6b);font-size:15px}
+.lg-alt a{color:#0e8f8a;font-weight:700}
+.flashes{display:none}
+nav li:has(>a.navcta[aria-current]){display:none}
+@media (max-width:860px){.lg{grid-template-columns:1fr;max-width:520px}.lg-side{min-height:0;padding:30px 28px}.lg-side h2{font-size:26px;margin-bottom:0;max-width:none}.lg-points,.lg-route{display:none}.lg-logo{width:52px;height:52px;margin-bottom:18px}.lg-form{padding:34px 28px 38px}.lg-page{padding:28px 0 48px}}
+@media (prefers-reduced-motion:reduce){.lg-btn,.lg-f input{transition:none}}
+</style>{% endraw %}
+<section class="lg-page"><div class="wrap">
+<div class="lg">
+  <aside class="lg-side">
+    <div class="lg-grid" aria-hidden="true"></div>
+    <img class="lg-logo" src="/static/img/logo-trackwise.webp" width="68" height="68" alt="TrackWise">
+    <span class="lg-ey">TrackWise Platform</span>
+    <h2>Pantau armada dan pengiriman dari satu tempat.</h2>
+    <ul class="lg-points">
+      <li>Peta langsung dan pelacakan kendaraan</li>
+      <li>Delivery workflow dan milestone</li>
+      <li>Laporan dan riwayat perjalanan</li>
+    </ul>
+    <svg class="lg-route" viewBox="0 0 360 64" aria-hidden="true">
+      <defs><linearGradient id="lgg" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="240" y2="0"><stop offset="0" stop-color="#2debe1"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+      <line x1="22" y1="32" x2="240" y2="32" stroke="url(#lgg)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="240" y1="32" x2="338" y2="32" stroke="rgba(180,240,236,.25)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="22" cy="32" r="9" fill="#2debe1"/>
+      <circle cx="131" cy="32" r="9" fill="#2debe1"/>
+      <circle cx="240" cy="32" r="9" fill="#06181d" stroke="#38bdf8" stroke-width="4"/>
+      <circle cx="338" cy="32" r="9" fill="#06181d" stroke="rgba(180,240,236,.45)" stroke-width="3"/>
+    </svg>
+  </aside>
+
+  <div class="lg-form">
+    <span class="lg-k">Akun</span>
     <h1>Login</h1>
-    <form method="post">
+    <p class="lg-sub">Masuk untuk mengakses dashboard TrackWise Anda.</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="lg-flash{% if c == 'ok' %} ok{% endif %}" role="alert">{{ m }}</div>{% endfor %}{% endwith %}
+    <form method="post" id="lgform">
       <input type="hidden" name="_csrf" value="{{ csrf() }}">
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required autofocus>
+      <div class="lg-f">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@perusahaan.com" required autofocus>
+      </div>
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
-      <button class="btn block" type="submit">Login</button>
+      <div class="lg-f">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        <button class="lg-eye" type="button" aria-pressed="false" aria-label="Tampilkan password" aria-controls="password">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.9 8.5 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/></svg>
+        </button>
+      </div>
+      <div class="lg-row"><a href="/contact">Lupa password? Hubungi kami</a></div>
+      <button class="lg-btn" id="lgbtn" type="submit">Login</button>
     </form>
-    <p class="muted">Belum punya akun? <a href="/register">Daftar di sini</a></p>
+    <p class="lg-alt">Belum punya akun? <a href="/register">Daftar di sini</a></p>
   </div>
+</div>
 </div></section>
 {% endblock %}
+{% block scripts %}{% raw %}<script>
+(function(){
+  var f=document.getElementById('lgform'),b=document.getElementById('lgbtn'),
+      e=document.querySelector('.lg-eye'),p=document.getElementById('password');
+  if(e&&p){e.addEventListener('click',function(){
+    var show=p.type==='password';p.type=show?'text':'password';
+    e.setAttribute('aria-pressed',show?'true':'false');
+    e.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');
+  });}
+  if(f&&b){
+    f.addEventListener('submit',function(){b.disabled=true;b.textContent='Memproses…';});
+    window.addEventListener('pageshow',function(){b.disabled=false;b.textContent='Login';});
+  }
+})();
+</script>{% endraw %}{% endblock %}
