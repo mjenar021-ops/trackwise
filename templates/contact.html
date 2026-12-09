@@ -285,7 +285,22 @@ footer{background:#060E1B}
 <div class="g"><div><label for="n">Your Name</label><input id="n" name="name" placeholder="Your Name" required maxlength="80"></div><div><label for="e">Your Email</label><input id="e" name="email" type="email" placeholder="Your Email" required maxlength="120"></div></div>
 <div class="g"><div><label for="p">WhatsApp / Phone</label><input id="p" name="phone" placeholder="08xxxxxxxxxx" maxlength="30"></div><div><label for="s">Subject</label><select id="s" name="subject"><option>Request a demo</option><option>Pricing inquiry</option><option>Technical support</option><option>Partnership</option><option>Other</option></select></div></div>
 <label for="m">Message</label><textarea id="m" name="message" placeholder="Tell us about your fleet or project" required maxlength="2000"></textarea>
-<button class="btn" type="submit">Send Message</button></form></div>
+<button class="btn" type="submit">Send Message</button></form><script>
+(function(){
+var f=document.getElementById('cf');
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var btn=f.querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Mengirim...';}
+var d={_subject:'Pesan baru dari website TrackWise',_template:'table',_captcha:'false'};
+var els=f.querySelectorAll('input,select,textarea');
+for(var i=0;i<els.length;i++){var x=els[i];if(!x.name||x.name==='_csrf')continue;var l=x.id?f.querySelector('label[for="'+x.id+'"]'):null;d[(l?l.textContent:x.name).trim()]=x.value;}
+var em=f.querySelector('input[type=email]');if(em){d._replyto=em.value;}
+var send=fetch('https://formsubmit.co/ajax/trackwise10@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+var wait=new Promise(function(r){setTimeout(r,6000);});
+Promise.race([send,wait]).catch(function(){}).then(function(){f.submit();});
+});
+})();
+</script></div>
 <div class="mapbox"><iframe class="ill" title="Lokasi TrackWise" style="border:0" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3953.1186029533064!2d110.383568!3d-7.777247!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59b03c9f175d%3A0xda61305c377e0b7d!2sTadeus%20Coworking%20%26%20Cafe!5e0!3m2!1sid!2sus!4v1796587385984!5m2!1sid!2sus" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></div></section>
 <section class="cta"><div class="wrap"><small>Create a better future!</small><h2>Build the next connected solution with TrackWise.</h2><a class="btn white" href="#cf">Contact Us &rarr;</a></div></section></main>{% endraw %}
