@@ -19,6 +19,15 @@ img,svg.ill{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
 40%{transform:translateY(-10px) scale(1.08);filter:drop-shadow(0 22px 20px rgba(2,20,25,.4)) drop-shadow(0 0 14px rgba(34,211,238,.6))}
 100%{transform:translateY(-6px) scale(1.03);filter:drop-shadow(0 14px 16px rgba(2,20,25,.35)) drop-shadow(0 0 10px rgba(45,212,191,.45))}}
 @media(prefers-reduced-motion:reduce){.cy-hit{animation:none}}
+</style><style>
+.fcard,.aph{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.fcard img,.aph img{transition:transform .5s ease;transform-origin:center}
+@media(hover:hover){
+.fcard:hover,.aph:hover{transform:translateY(-8px);box-shadow:0 22px 34px rgba(2,20,25,.30),0 0 18px rgba(45,212,191,.35)}
+.fcard:hover img,.aph:hover img,.fcard img:hover,.aph img:hover{transform:scale(1.06);filter:none}
+}
+.fcard img.cy-hit,.aph img.cy-hit{animation:zpop .45s ease 1}
+@keyframes zpop{0%{transform:scale(1.06)}40%{transform:scale(1.15)}100%{transform:scale(1.06)}}
 </style></head>
 <body>
 {% include '_sprite.html' %}
