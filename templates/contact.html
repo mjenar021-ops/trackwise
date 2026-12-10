@@ -294,7 +294,7 @@ var btn=f.querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.tex
 var d={_subject:'Pesan baru dari website TrackWise',_template:'table',_captcha:'false'};
 var els=f.querySelectorAll('input,select,textarea');
 for(var i=0;i<els.length;i++){var x=els[i];if(!x.name||x.name==='_csrf')continue;var l=x.id?f.querySelector('label[for="'+x.id+'"]'):null;d[(l?l.textContent:x.name).trim()]=x.value;}
-var em=f.querySelector('input[type=email]');if(em){d._replyto=em.value;}
+var em=f.querySelector('input[type=email]');if(em){d.email=em.value;d._replyto=em.value;}
 var send=fetch('https://formsubmit.co/ajax/trackwise10@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
 var wait=new Promise(function(r){setTimeout(r,6000);});
 Promise.race([send,wait]).catch(function(){}).then(function(){f.submit();});
