@@ -10,7 +10,18 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
 <link rel="icon" type="image/webp" href="/static/img/logo-trackwise.webp">
 <style>.brand-logo{width:44px;height:44px;border-radius:12px;flex:none;display:block}</style>
-</head>
+<style>
+img,svg.ill{transition:filter .25s ease,transform .25s ease}
+@media(hover:hover){img:hover,svg.ill:hover{filter:drop-shadow(0 0 6px rgba(45,212,191,.75)) drop-shadow(0 0 18px rgba(34,211,238,.45))}}
+.cy-hit{animation:cyhit .5s steps(2,end) 1}
+@keyframes cyhit{
+0%{filter:brightness(1.6) drop-shadow(0 0 10px #2dd4bf)}
+20%{transform:translate(-3px,1px) skewX(-2deg);filter:drop-shadow(-3px 0 #22d3ee) drop-shadow(3px 0 #f0abfc) brightness(1.4)}
+40%{transform:translate(3px,-1px) skewX(2deg);filter:drop-shadow(3px 0 #22d3ee) drop-shadow(-3px 0 #f0abfc) brightness(1.3)}
+60%{transform:translate(-1px,0);filter:hue-rotate(25deg) brightness(1.2) drop-shadow(0 0 12px #22d3ee)}
+100%{transform:none;filter:drop-shadow(0 0 8px #2dd4bf)}}
+@media(prefers-reduced-motion:reduce){.cy-hit{animation:none}}
+</style></head>
 <body>
 {% include '_sprite.html' %}
 <header><div class="wrap">
@@ -37,5 +48,12 @@
 </div><div class="copy">&copy; 2026 TrackWise. All rights reserved.</div></div></footer>
 <script>(function(){var m=document.querySelector('.menu'),n=document.getElementById('nav');if(m)m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)}})();</script>
 {% block scripts %}{% endblock %}
-</body>
+<script>
+document.addEventListener('click',function(e){
+var i=e.target.closest&&e.target.closest('img,svg.ill');
+if(!i)return;
+i.classList.remove('cy-hit');void i.getBoundingClientRect();i.classList.add('cy-hit');
+setTimeout(function(){i.classList.remove('cy-hit');},600);
+});
+</script></body>
 </html>
